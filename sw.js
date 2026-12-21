@@ -1,4 +1,4 @@
-const CACHE='phasmo-hunter-v1.5.0:'+self.registration.scope;
+const CACHE='phasmo-hunter-v1.7.0:'+self.registration.scope;
 const FILES=['./','./index.html','./sources.html','./manifest.webmanifest','./assets/icon.svg','./assets/style.css','./assets/app.js','./assets/data.js','./assets/engine.js','./assets/timer.js','./assets/modifiers.js','./assets/difficulty.js'];
 const allowed=new Set(FILES.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
