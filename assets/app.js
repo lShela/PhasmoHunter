@@ -1,10 +1,15 @@
-import {difficulties,profile,isCustom,baseHunt,selectDifficulty} from './difficulty.js';
-import { speedFactor, passiveSanityFactor, actualSpeed, normalSpeed, bpmForSpeed, estimateSpeed, huntMarks, visibleCandidates } from './modifiers.js';
-import { newTimer, elapsed, adjust, crossed } from './timer.js';
-import { evidence, ghosts, tests, categories } from './data.js';
-import { fresh, clean, evaluate, recommendations, impact } from './engine.js';
+import {difficulties,profile,isCustom,baseHunt,selectDifficulty} from './difficulty.js?v=1.8.0';
+import { speedFactor, passiveSanityFactor, actualSpeed, normalSpeed, bpmForSpeed, estimateSpeed, huntMarks, visibleCandidates } from './modifiers.js?v=1.8.0';
+import { newTimer, elapsed, adjust, crossed } from './timer.js?v=1.8.0';
+import { evidence, ghosts, tests, categories, experimental } from './data.js?v=1.8.0';
+import { fresh, clean, evaluate, recommendations, impact } from './engine.js?v=1.8.0';
 const $=id=>document.getElementById(id), KEY='phasmo-hunter-v1:contract';
 let s=fresh(); try{s=clean(JSON.parse(localStorage.getItem(KEY)));}catch{} let undo=[];
+if (document.location.hash === '#experimental') {
+  s.category = experimental;
+  save();
+  window.history.replaceState(null, '', document.location.pathname + document.location.search);
+}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch{}}
 function change(fn){undo.push(JSON.stringify(s));if(undo.length>100)undo.shift();fn(s);save();render();}
@@ -67,4 +72,4 @@ const storedVolume=Number(pref('volume','35'));$('volume').value=Number.isFinite
 function applyVolume(){const value=$('volume').value;$('volume-value').textContent=value+'%';setPref('volume',value);}
 $('volume').addEventListener('input',applyVolume);applyVolume();
 const themes=['original','graphite','midnight','blood','amber','violet'];const oldTheme=pref('theme','graphite'),savedTheme=pref('theme-v1.3',oldTheme==='original'?'graphite':oldTheme);$('theme').value=themes.includes(savedTheme)?savedTheme:'graphite';function applyTheme(){document.documentElement.dataset.theme=$('theme').value;setPref('theme-v1.3',$('theme').value);}$('theme').addEventListener('change',applyTheme);applyTheme();configureHunt();setInterval(updateTimers,100);updateTimers();
-render();if('serviceWorker'  in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+render();if('serviceWorker'  in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});

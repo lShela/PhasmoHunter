@@ -6,6 +6,6 @@ export const actualSpeed=(value,s)=>value.replace(/\d+(?:\.\d+)?/g,n=>formatSpee
 export const normalSpeed=s=>formatSpeed(1.7*speedFactor(s));
 export const bpmForSpeed=(speed,s)=>speed/1.7*100*speedFactor(s);
 export const estimateSpeed=bpm=>bpm/100*1.7;
-export function huntMarks(base,cursed=false){const extra=cursed?20:0;return [[Number((base*.8+extra).toFixed(2)),'Обамбо'],[base+extra,'Конец']];}
+export function huntMarks(base,cursed=false){const total=base+(cursed?20:0);return [[Number((total*.8).toFixed(2)),'Обамбо'],[total,'Конец']];}
 // Manual exclusions remain visible regardless of the automatic-exclusion switch, always last.
 export function visibleCandidates(all,s){const manual=new Set(s.manual);return [...all.filter(g=>!g.reasons.length),...all.filter(g=>g.reasons.length&&!manual.has(g.id)&&s.showExcluded),...all.filter(g=>manual.has(g.id))];}
