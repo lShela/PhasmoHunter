@@ -124,3 +124,6 @@ body{background:var(--bg)}button:hover{background:var(--hover)}.segments button.
 .scroll-toggle[data-direction=up] .control-icon{transform:rotate(180deg)}
 #notice{bottom:calc(74px + env(safe-area-inset-bottom));right:calc(16px + env(safe-area-inset-right));z-index:51}
 @media(prefers-reduced-motion:reduce){.scroll-toggle .control-icon{transition:none!important}}
+/* Narrow and tablet layouts: place candidates (ghosts) before behavior checks */
+@media(max-width:1050px){.right{grid-column:1/-1;grid-row:1}.left,.center{grid-row:2}}
+@media(max-width:690px){.right{order:1}.center{order:2}}
